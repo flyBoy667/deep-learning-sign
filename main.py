@@ -9,6 +9,7 @@ from matplotlib import pyplot as plt
 
 # Utilisations des points cles avec MP holistic
 
+
 cap = cv2.VideoCapture(0)
 
 while cap.isOpened():
