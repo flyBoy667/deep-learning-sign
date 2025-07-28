@@ -5,6 +5,7 @@ import numpy as np
 import os
 import time
 from matplotlib import pyplot as plt
+from main import draw_landmarks
 
 
 # Utilisations des points cles avec MP holistic
@@ -22,7 +23,20 @@ def mediapipe_detection(image, model):
 
 
 def draw_landmarks(image, results):
-    pass
+    mp_drawing.draw_landmarks(
+        image, results.face_landmarks, mp_holistic.FACE_CONNECTIONS
+    )  # Dessiner les connexions du visage
+
+    mp_drawing.draw_landmarks(
+        image, results.pose, mp_holistic.POSE_CONNECTIONS
+    )  # Dessiner les connexions de la pose
+
+    mp_drawing.draw_landmarks(
+        image, results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS
+    )  # Dessiner les connexions des mains gauche
+    mp_drawing.draw_landmarks(
+        image, results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS
+    )  # Dessiner les connexions des mains droite
 
 
 cap = cv2.VideoCapture(0)
