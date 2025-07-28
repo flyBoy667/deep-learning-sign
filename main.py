@@ -21,6 +21,10 @@ def mediapipe_detection(image, model):
     return image, results
 
 
+def draw_landmarks(image, results):
+    pass
+
+
 cap = cv2.VideoCapture(0)
 
 
