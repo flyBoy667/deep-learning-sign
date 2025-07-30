@@ -5,8 +5,6 @@ import numpy as np
 import os
 import time
 from matplotlib import pyplot as plt
-from main import draw_landmarks
-
 
 # Utilisations des points cles avec MP holistic
 mp_holistic = mp.solutions.holistic
@@ -24,12 +22,12 @@ def mediapipe_detection(image, model):
 
 def draw_landmarks(image, results):
     mp_drawing.draw_landmarks(
-        image, results.face_landmarks, mp_holistic.FACE_CONNECTIONS
+        image, results.face_landmarks, mp_holistic.FACEMESH_CONTOURS
     )  # Dessiner les connexions du visage
 
-    mp_drawing.draw_landmarks(
-        image, results.pose, mp_holistic.POSE_CONNECTIONS
-    )  # Dessiner les connexions de la pose
+    # mp_drawing.draw_landmarks(
+    #     image, results.pose, mp_holistic.POSE_CONNECTIONS
+    # )  # Dessiner les connexions de la pose
 
     mp_drawing.draw_landmarks(
         image, results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS
@@ -41,11 +39,9 @@ def draw_landmarks(image, results):
 
 cap = cv2.VideoCapture(0)
 
-
 with mp_holistic.Holistic(
-    min_detection_confidence=0.5, min_tracking_confidence=0.5
+        min_detection_confidence=0.5, min_tracking_confidence=0.5
 ) as holistic:
-
     while cap.isOpened():
         # Lecture par la caméra
         ret, frame = cap.read()
@@ -53,6 +49,7 @@ with mp_holistic.Holistic(
         # Traitement de l'image par le modèle de détection de mediapipe
         image, results = mediapipe_detection(frame, holistic)
         print("results: ", results)
+        draw_landmarks(frame, results)
 
         # Affichage de la video
         cv2.imshow("OpenCv feed", frame)
@@ -61,4 +58,3 @@ with mp_holistic.Holistic(
             break
 
 cap.release()
-cap.destroyAllWindows()
