@@ -25,9 +25,9 @@ def draw_landmarks(image, results):
         image, results.face_landmarks, mp_holistic.FACEMESH_CONTOURS
     )  # Dessiner les connexions du visage
 
-    # mp_drawing.draw_landmarks(
-    #     image, results.pose, mp_holistic.POSE_CONNECTIONS
-    # )  # Dessiner les connexions de la pose
+    mp_drawing.draw_landmarks(
+        image, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS
+    )  # Dessiner les connexions de la pose
 
     mp_drawing.draw_landmarks(
         image, results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS
