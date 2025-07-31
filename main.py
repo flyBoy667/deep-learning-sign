@@ -48,11 +48,15 @@ with mp_holistic.Holistic(
 
         # Traitement de l'image par le modèle de détection de mediapipe
         image, results = mediapipe_detection(frame, holistic)
+
+        draw_landmarks(image, results)
+
         print("results: ", results)
-        draw_landmarks(frame, results)
+        print("image", image)
+        draw_landmarks(image, results)
 
         # Affichage de la video
-        cv2.imshow("OpenCv feed", frame)
+        cv2.imshow("OpenCv feed", image)
 
         if cv2.waitKey(10) & 0xFF == ord("q"):
             break
