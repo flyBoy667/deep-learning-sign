@@ -11,7 +11,7 @@ mp_holistic = mp.solutions.holistic
 mp_drawing = mp.solutions.drawing_utils
 
 
-def mediapipe_detection(image, model):
+def mediapipe_detection(image: np.ndarray, model: mp_holistic.Holistic):
     image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # convertir l'image en RGB
     image.flags.writeable = False  # ne pas permettre la modification de l'image
     results = model.process(image)  # traitement de l'image par le modèle
@@ -37,7 +37,8 @@ def draw_landmarks(image, results):
     )  # Dessiner les connexions des mains droite
 
 
-def draw__styled_landmarks(image, results):
+def draw__styled_landmarks(image: np.ndarray, results: object):
+    """Draws styled landmarks on the image."""
     mp_drawing.draw_landmarks(
         image, results.face_landmarks, mp_holistic.FACEMESH_CONTOURS,
         landmark_drawing_spec=mp_drawing.DrawingSpec(
@@ -101,3 +102,4 @@ with mp_holistic.Holistic(
             break
 
 cap.release()
+cv2.destroyAllWindows()
